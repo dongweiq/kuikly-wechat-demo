@@ -11,14 +11,15 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode 16.2 when available
+      - name: Select Xcode 26 when available
         run: |
           ls /Applications | grep -i xcode || true
-          if [ -d /Applications/Xcode_16.2.app ]; then sudo xcode-select -s /Applications/Xcode_16.2.app; fi
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$XCODE_APP" ]; then sudo xcode-select -s "$XCODE_APP"; fi
           xcodebuild -version
 
       - name: Set up JDK 17
